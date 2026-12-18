@@ -55,6 +55,7 @@ for (const item of bounties) {
 }
 
 mkdirSync(outputDir, { recursive: true, mode: 0o755 });
+chmodSync(outputDir, 0o755);
 copyFileSync(sourcePath, targetPath);
 chmodSync(targetPath, 0o644);
 console.log(`copied ${bounties.length} bounty addresses to ${targetPath}`);
